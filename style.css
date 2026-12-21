@@ -960,3 +960,53 @@ footer {
 
 
 
+/* Foto Home ukuran sedang & tanpa efek bergerak di belakangnya */
+.hero-visual.hero-visual-clean {
+    min-height: auto;
+    perspective: none;
+    transform-style: flat;
+}
+
+.hero-visual.hero-visual-clean .hero-image-stage {
+    width: 100%;
+    max-width: 400px; /* Ubah angka ini jika ingin sedikit lebih kecil/besar, misal 260px - 340px */
+    margin: 0 auto;
+    transform: none !important;
+    animation: none !important;
+}
+
+.hero-visual.hero-visual-clean .hero-portrait {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid var(--white);
+    box-shadow: var(--shadow);
+    filter: none;
+}
+
+.hero-visual.hero-visual-clean .hero-glow,
+.hero-visual.hero-visual-clean .hero-orbit,
+.hero-visual.hero-visual-clean .hero-tech-chip {
+    display: none !important;
+    animation: none !important;
+}
+
+
+
+.about-grid {
+    grid-template-columns: minmax(200px, 300px) 1fr; /* Lebar kolom foto dibatasi */
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.about-img {
+    max-width: 480px; /* Ubah angka ini jika ingin lebih kecil, misal 220px */
+    margin: 0 auto;
+}
+
+.about-img img {
+    width: 100%;
+    max-height: 460px; /* Batas tinggi foto agar tidak terlalu tinggi */
+    object-fit: cover;
+}
