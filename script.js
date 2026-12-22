@@ -385,13 +385,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const preloader = document.getElementById('preloader');
     const percentEl = document.getElementById('load-percent');
     const statusEl = document.getElementById('load-status');
-    if (!preloader || !percentEl || !statusEl) return;
+    if (!preloader) return;
+
+    const PRELOADER_KEY = 'dihyah_preloader_shown';
+
+    const skipPreloaderImmediately = () => {
+        preloader.remove();
+        document.body.style.overflow = '';
+    };
+
+    // Jika sudah pernah tampil di sesi ini (misal saat kembali dari halaman projects)
+    if (sessionStorage.getItem(PRELOADER_KEY) === 'true') {
+        skipPreloaderImmediately();
+        return;
+    }
+
+    if (!percentEl || !statusEl) {
+        skipPreloaderImmediately();
+        return;
+    }
+
+    sessionStorage.setItem(PRELOADER_KEY, 'true');
 
     let progress = 0;
-    document.body.style.overflow = 'hidden'; // Kunci scroll selama loading
+    document.body.style.overflow = 'hidden';
 
     const timer = setInterval(() => {
-        // Tambahan angka acak kecil biar terasa natural
         progress += Math.floor(Math.random() * 8) + 4;
         if (progress > 100) progress = 100;
 
@@ -410,9 +429,17 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 preloader.classList.add('is-done');
                 document.body.style.overflow = '';
-                // Hapus dari DOM setelah animasi tirai selesai
                 setTimeout(() => preloader.remove(), 900);
             }, 250);
         }
     }, 65);
+});
+
+// Antisipasi jika browser mengembalikan halaman dari bfcache (tombol Back)
+window.addEventListener('pageshow', (event) => {
+    const preloader = document.getElementById('preloader');
+    if (event.persisted && preloader) {
+        preloader.remove();
+        document.body.style.overflow = '';
+    }
 });
