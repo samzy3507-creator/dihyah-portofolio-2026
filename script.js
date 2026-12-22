@@ -443,3 +443,33 @@ window.addEventListener('pageshow', (event) => {
         document.body.style.overflow = '';
     }
 });
+
+
+
+
+gallery.style.touchAction = 'pan-y';
+
+        gallery.addEventListener('pointerdown', (event) => {
+            isDragging = true;
+            dragStartX = event.clientX;
+            dragStartOffset = galleryOffset;
+            gallery.classList.add('is-dragging');
+            gallery.style.touchAction = 'none';
+        });
+
+        gallery.addEventListener('pointermove', (event) => {
+            if (!isDragging) return;
+            galleryOffset = dragStartOffset - (event.clientX - dragStartX);
+            wrapOffset();
+            renderGallery();
+        });
+
+        const stopDragging = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            gallery.classList.remove('is-dragging');
+            gallery.style.touchAction = 'pan-y';
+        };
+
+        gallery.addEventListener('pointerup', stopDragging);
+        gallery.addEventListener('pointercancel', stopDragging);
