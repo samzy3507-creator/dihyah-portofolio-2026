@@ -373,3 +373,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+
+
+
+
+
+
+// Preloader Counter 0% - 100% + Split Curtain Reveal
+document.addEventListener('DOMContentLoaded', () => {
+    const preloader = document.getElementById('preloader');
+    const percentEl = document.getElementById('load-percent');
+    const statusEl = document.getElementById('load-status');
+    if (!preloader || !percentEl || !statusEl) return;
+
+    let progress = 0;
+    document.body.style.overflow = 'hidden'; // Kunci scroll selama loading
+
+    const timer = setInterval(() => {
+        // Tambahan angka acak kecil biar terasa natural
+        progress += Math.floor(Math.random() * 8) + 4;
+        if (progress > 100) progress = 100;
+
+        percentEl.textContent = progress;
+
+        if (progress < 40) {
+            statusEl.textContent = 'Menyiapkan aset...';
+        } else if (progress < 80) {
+            statusEl.textContent = 'Merender animasi...';
+        } else if (progress < 100) {
+            statusEl.textContent = 'Hampir selesai...';
+        } else {
+            statusEl.textContent = 'Selamat datang!';
+            clearInterval(timer);
+
+            setTimeout(() => {
+                preloader.classList.add('is-done');
+                document.body.style.overflow = '';
+                // Hapus dari DOM setelah animasi tirai selesai
+                setTimeout(() => preloader.remove(), 900);
+            }, 250);
+        }
+    }, 65);
+});
