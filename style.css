@@ -1010,3 +1010,60 @@ footer {
     max-height: 460px; /* Batas tinggi foto agar tidak terlalu tinggi */
     object-fit: cover;
 }
+
+
+
+
+
+/* =========================================================
+   HALAMAN DETAIL PROJECT (DAFTAR TUGAS 2 SEMESTER)
+   ========================================================= */
+.semester-title {
+    font-size: 1.4rem;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--primary-soft);
+}
+
+.semester-title i {
+    color: var(--primary);
+}
+
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+}
+
+.task-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px -5px rgba(37, 99, 235, 0.14);
+}
+
+.task-card h4 {
+    font-size: 1.15rem;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+}
+
+.task-card p {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    margin-bottom: 1.4rem;
+    flex-grow: 1; /* Agar semua tombol rata di bagian bawah */
+}
